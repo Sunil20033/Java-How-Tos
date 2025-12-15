@@ -1,0 +1,42 @@
+Multithreading
+================
+
+Multithreading in Java is a core concept that allows multiple parts of a 
+program(threads) to run them concurrently
+
+It means at the same time executing multiple tasks
+
+Here we use better use of CPU resources and improve performance
+
+It is a process of executing two or more threads simultaneously to perform
+multiple tasks at once within a single program
+
+Each thread is lightweight subprocess 
+    It is smallest unit of processing
+
+Java provides built-in support for Multithreading through java.util.Thread 
+It is class and another interface which is java.util.Runnable
+
+1. java.util.Thread - class
+2. java.util.Runnable - interface
+
+
+Why Multithreading is required?
+=================================
+==> Better CPU utilization
+==> Faster execution of independent tasks
+==> Non-blocking user interface -- GUI apps
+==> Efficent use of system resources
+
+
+Synchronization in java
+========================
+* When multiple threads access shared resources like variable, file, or any object 
+
+* to prevent that, Synchronization ensures only one thread executes a block of code at a time
+
+
+
+
+
+

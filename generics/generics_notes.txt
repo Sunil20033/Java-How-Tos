@@ -1,0 +1,108 @@
+Generics in java
+=================
+There are features that allows you to write type-safe and reusable code.
+They enable classes, interfaces, and methods to operate on 
+objects of various types while providing compile-time type checking
+
+without Generics
+================
+List list = new ArrayList();
+list.add("javascript");
+list.add("javas");
+list.add("typescript");
+String str1 = (String) list.get(0);
+
+
+with Generics
+===============
+List<String> list = new ArrayList<>();
+list.add("JavaScript);
+String str1 = list.get(0);
+
+Note: here compiler ensures that only String object are added
+
+
+Generic classes
+=====================
+we can define our own generic class using type parameter
+
+
+class Course<C>{
+    private C value;
+
+    public void set(C value){
+        this.value = value;
+    }
+
+    public C get(){
+        return value;
+    }
+}
+
+public class Main{
+    public static void main(String[] args){
+        Course<String> beginerCourses = new Course<>();
+        Course.set("JavaScript");
+        Course.set("Java");
+        Course.set("React");
+        Course.set("Python");
+        System.out.println(beginerCourses.get());
+
+        Course<String> masterCourses = new Course<>();
+        Course.set("Python Fullstack");
+        Course.set("Java Fullstack");
+        Course.set("MERN Fullstack");
+        Course.set("AI Fullstack");
+        System.out.println(masterCourses.get());
+    }
+}
+
+
+Generic Methods
+===============
+class Utils{
+    public static <C> void printArray(C[] array){
+        for(C element : array){
+            System.out.println(element);
+        }
+    }
+}
+
+public class Main2{
+    public static void main(String[] args){
+        Integer[] crIdsArray = {101,102,103,104};
+        String[] courseArray = {"python","java","javascript","react"};
+
+        Utils.printArray(crIdsArray);
+        Utils.printArray(courseArray);
+
+    }
+}
+
+
+Here before returning type indicates to C that the method is generic
+
+
+Bounded Type Parameters
+=======================
+
+class Calc<T extends Number>{
+    public double add(T a,T b){
+        return a.doubleValue() + b.doubleValue();
+    }
+}
+
+
+public class Main3{
+    public static void main(String[] args){
+        Calc<Integer> calc = new Calc<>();
+        System.out.println(calc.add(100,200));
+    }
+}
+
+Benefits Generics
+====================
+Type safety -- no ClassCastException at runtime
+Code reusablity
+cleaner and more readable code
+

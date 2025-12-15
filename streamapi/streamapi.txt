@@ -1,0 +1,57 @@
+* Java Stream API introduced in Java 8 that helps process
+collections of data like list,sets,...
+* In functional, declarative way  it is like SQL operations on data
+
+Stream API
+==================
+It allows you
+
+1. process data from collections, arrays and I/O channels
+2. perform operations like filtering, mapping, sorting, and reducing
+
+3. It works with data in a pipeline 
+4. it can do parallel processing for better performance
+
+==> stream   -->   A sequence of elements supporting sequential and parallel aggregate operations
+
+stream pipeline
+=================
+1. source 
+2. intermediate operations
+3. Terminal operation
+
+function square(n){
+    return n*n
+}
+
+square(5) --> 25
+
+function filterAbove50(n){
+    if(n>=50){
+        return true;
+    }else{
+        return false;
+    }
+}
+
+filterAbove50(45) --> false
+filterAbove50(60) --> true
+
+
+import java.util.*;
+import java.util.stream.*;
+
+public class Main{
+    public static void main(String[] args){
+        List<Integer> nums = Arrays.asList(1,2,3,4,5,6,7,8,9,10);
+
+        //pipeline of stream
+        List<Integer> squares = nums.stream().map(n->n*n)  // 1, 4, 9, 16, 25...100
+        .filter(n -> n>=50)  //  64, 81, 100
+        .sorted()
+        .collect(Collectors.toList());
+
+        Syste.out.println(squares);
+
+    }
+}
